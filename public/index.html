@@ -1,1 +1,46 @@
-<!-- Bikini AI Studio -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090b"><title>Bikini AI Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brandmark">BA</div><div><p class="eyebrow">PRIVATE CREATIVE WORKSPACE</p><h1>Bikini AI Studio</h1></div><span class="private">PRIVATE</span></header>
+    <section id="login" class="panel login">
+      <p class="eyebrow">WELCOME BACK</p><h2>Unlock your studio</h2><p class="muted">Your workspace is password protected.</p>
+      <form id="loginForm"><label for="password">Studio password</label><input id="password" type="password" autocomplete="current-password" required minlength="1" placeholder="Enter your password"><button class="primary">Unlock studio <span>↗</span></button></form>
+      <p id="loginMsg" class="message" role="status"></p>
+    </section>
+    <section id="studio" hidden>
+      <div class="intro"><div><p class="eyebrow">AI IMAGE WORKSPACE</p><h2>Make it your look.</h2><p class="muted">Upload a photo, describe the swimwear look, then preview the result.</p></div><button id="logout" class="quiet">Lock studio ↗</button></div>
+      <div class="workspace">
+        <section class="panel upload-panel">
+          <div class="section-heading"><span class="step">01</span><h3>Original photo</h3></div>
+          <label class="dropzone" for="photo"><span class="upload-icon">＋</span><strong>Choose a photo</strong><span class="muted">JPG, PNG or WebP · up to 12 MB</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <div id="previewWrap" class="preview-wrap" hidden><img id="preview" alt="Selected photo preview"><button id="remove" class="remove" type="button">Remove photo</button></div>
+          <div class="section-heading prompt-heading"><span class="step">02</span><h3>Describe the edit</h3></div>
+          <label for="prompt">Swimwear style</label>
+          <textarea id="prompt" rows="3" maxlength="1000">A tasteful, realistic black premium bikini with natural fit. Preserve the person's identity, pose, body proportions, and the original background.</textarea>
+          <div class="chips"><button type="button" data-prompt="A tasteful, elegant black bikini, premium editorial swimwear style.">Black</button><button type="button" data-prompt="A tasteful, elegant red bikini, premium editorial swimwear style.">Red</button><button type="button" data-prompt="A tasteful, elegant white bikini, premium editorial swimwear style.">White</button><button type="button" data-prompt="A tasteful, elegant navy blue bikini, premium editorial swimwear style.">Navy</button></div>
+          <div class="consent">
+            <label class="check"><input id="adult" type="checkbox"><span>I confirm everyone shown is an adult (18+) and the photo does not depict a minor.</span></label>
+            <label class="check"><input id="consent" type="checkbox"><span>I own this photo or have permission from everyone depicted to edit it.</span></label>
+          </div>
+          <button id="edit" class="primary" disabled>Generate edited photo <span>✦</span></button>
+          <p id="editMsg" class="message" role="status"></p>
+        </section>
+        <section class="panel result-panel">
+          <div class="section-heading"><span class="step">03</span><h3>Preview result</h3></div>
+          <div id="emptyResult" class="empty"><div class="sparkle">✧</div><strong>Your edit will appear here</strong><span class="muted">Choose a photo and connect an AI editing provider to begin.</span></div>
+          <img id="result" class="result-image" alt="AI edited photo" hidden>
+          <a id="download" class="download" hidden download="bikini-ai-studio-edit.png">Download image ↓</a>
+          <p class="privacy-note">🔒 Photos are processed in memory by this starter app and are not saved to disk. The AI provider connection must be configured before editing is available.</p>
+        </section>
+      </div>
+    </section>
+    <footer>BIKINI AI STUDIO <span>PRIVATE BY DESIGN</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body></html>
